@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid two">
+  <section class="panel">
+    <h3>V2X Key Hierarchy</h3>
+    <form method="post" class="stack">
+      <input name="key_id" value="key-root-01" />
+      <button name="action" value="key">Read Key</button>
+      <button name="action" value="broadcast">Inject Broadcast</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h3>Topology Stream</h3>
+    <p>VH-0420 → Node-17 | CEO Vehicle → SmartSignal-4</p>
+  </section>
+</div>
+<section class="panel"><pre>{{ result }}</pre></section>
+{% endblock %}

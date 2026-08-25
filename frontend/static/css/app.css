@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #dbe5f2;
+}
+.layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+.sidebar { padding: 20px; background: #111827; border-right: 1px solid #253045; display: flex; flex-direction: column; gap: 8px; }
+.sidebar a { color: #9fb2c9; text-decoration: none; padding: 10px; border-radius: 10px; }
+.sidebar a.active, .sidebar a:hover { background: #1e293b; color: #e2e8f0; }
+.content { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; background: #111827; border: 1px solid #253045; border-radius: 14px; padding: 16px; }
+.topbar h1 { margin: 0; font-size: 20px; }
+.topbar p { margin: 4px 0 0 0; color: #90a2b8; font-size: 13px; }
+.grid { display: grid; gap: 16px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.panel { background: #111827; border: 1px solid #253045; border-radius: 14px; padding: 16px; }
+.panel h3, .panel h2 { margin-top: 0; }
+.panel pre { white-space: pre-wrap; font-size: 12px; color: #bfd1e7; }
+.danger { border-color: #7f1d1d; background: #1f1318; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+input, textarea, button {
+  border-radius: 10px;
+  border: 1px solid #334155;
+  padding: 10px 12px;
+  background: #0b1220;
+  color: #dbe5f2;
+}
+button { cursor: pointer; background: #1e3a5f; border-color: #2d4f7b; }
+button:hover { background: #26538b; }
+.login-body { display: grid; place-items: center; min-height: 100vh; }
+.login-card { width: min(520px, 92vw); background: #111827; border: 1px solid #253045; border-radius: 16px; padding: 24px; }
+.message { min-height: 20px; color: #f59e0b; }
+.vip { color: #fbbf24; font-weight: 600; }
+.cinematic { min-height: 300px; display: grid; align-content: center; text-align: center; }
+@media (max-width: 1024px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { flex-direction: row; flex-wrap: wrap; }
+  .grid.two, .grid.three { grid-template-columns: 1fr; }
+}

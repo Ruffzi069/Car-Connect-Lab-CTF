@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vehicle Sync - CarConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  </head>
+  <body class="login-body">
+    <section class="login-card">
+      <h1>Vehicle Synchronization System</h1>
+      <p>Connect to your vehicle infotainment runtime.</p>
+      <form method="post">
+        <input name="vin" value="VH-0420" />
+        <input name="username" value="alex.driver" />
+        <input name="password" value="roadtrip" />
+        <button type="submit">Synchronize Vehicle</button>
+      </form>
+      <p class="message">{{ message }}</p>
+      <small>Powered by CarConnect OTA Platform v2.4-dev</small>
+    </section>
+  </body>
+</html>

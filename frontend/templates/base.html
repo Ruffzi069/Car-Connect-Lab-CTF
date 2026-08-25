@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CarConnect: Crown Jewels</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <!-- debug builds expose docs internally -->
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2>CarConnect OS</h2>
+        <a class="{{ 'active' if page=='dashboard' else '' }}" href="/dashboard">Dashboard</a>
+        <a class="{{ 'active' if page=='fleet' else '' }}" href="/fleet">Fleet</a>
+        <a class="{{ 'active' if page=='ota' else '' }}" href="/ota">OTA</a>
+        <a class="{{ 'active' if page=='telemetry' else '' }}" href="/telemetry">Telemetry</a>
+        <a class="{{ 'active' if page=='driver' else '' }}" href="/driver">Driver</a>
+        <a class="{{ 'active' if page=='admin' else '' }}" href="/admin">Admin</a>
+        <a class="{{ 'active' if page=='graphql' else '' }}" href="/graphql">GraphQL</a>
+        <a class="{{ 'active' if page=='v2x' else '' }}" href="/v2x">V2X</a>
+        <a class="{{ 'active' if page=='final' else '' }}" href="/final">Final</a>
+        <a href="/logout">Logout</a>
+      </aside>
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <h1>Connected Vehicle Infotainment Surface</h1>
+            <p>Vehicle VH-0420 · Driver alex.driver · V2X mixed mode auth</p>
+          </div>
+          <div id="clock"></div>
+        </header>
+        {% block body %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

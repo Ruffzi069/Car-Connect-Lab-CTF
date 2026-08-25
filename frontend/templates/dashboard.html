@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="grid three">
+  <section class="panel"><h3>Vehicle Health</h3><p>Tire pressure nominal, ECU stable, battery 82%.</p></section>
+  <section class="panel"><h3>Navigation</h3><p>Route: NeoCity Sector 7 → ArcLine Highway.</p></section>
+  <section class="panel"><h3>Engineering Alerts</h3><p>Auth mode fallback: HS256.</p></section>
+</div>
+<section class="panel"><h3>Internal Service Map</h3><pre>{{ service_status|tojson(indent=2) }}</pre></section>
+{% endblock %}

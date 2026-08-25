@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="panel">
+  <h3>OTA Engineering Center</h3>
+  <form method="post" class="stack">
+    <input name="firmware_url" value="http://127.0.0.1/internal/manifest" />
+    <button type="submit">Validate Firmware URL</button>
+  </form>
+  <p>[INFO] Fetching firmware manifest... [DEBUG] Internal validation enabled</p>
+  <pre>{{ result }}</pre>
+</section>
+{% endblock %}

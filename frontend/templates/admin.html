@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="panel danger">
+  <h3>Admin Command Center</h3>
+  <form method="post" class="stack">
+    <button name="action" value="escalate">Apply Privilege Sync</button>
+    <button name="action" value="open">Open Command Center</button>
+  </form>
+  <pre>{{ result }}</pre>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="panel">
+  <h3>GraphQL Engineering Explorer</h3>
+  <form method="post" class="stack">
+    <textarea name="query" rows="5">mutation { generateAdminSession(username:"ceo.driver") }</textarea>
+    <button type="submit">Execute Query</button>
+  </form>
+  <pre>{{ result }}</pre>
+</section>
+{% endblock %}

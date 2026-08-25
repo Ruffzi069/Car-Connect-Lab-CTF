@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="panel">
+  <h3>Vehicle Telemetry View</h3>
+  <form method="post" class="stack">
+    <input name="vehicle_id" value="{{ vehicle_id }}" />
+    <button type="submit">Load Telemetry</button>
+  </form>
+  {% if vehicle_id == "VH-0001" %}<p class="vip">VIP vehicle channel detected.</p>{% endif %}
+  <pre>{{ result }}</pre>
+</section>
+{% endblock %}

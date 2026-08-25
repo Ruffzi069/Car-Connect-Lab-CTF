@@ -1,0 +1,78 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: carconnect
+      POSTGRES_PASSWORD: carconnect
+      POSTGRES_DB: carconnect
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./db/seed_flags.sql:/docker-entrypoint-initdb.d/02_seed_flags.sql:ro
+
+  gateway:
+    build: ./gateway
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:5001
+      VEHICLE_SERVICE_URL: http://vehicle-service:5002
+      OTA_SERVICE_URL: http://ota-service:5003
+      GRAPHQL_SERVICE_URL: http://graphql-service:5004
+      V2X_SERVICE_URL: http://v2x-service:5005
+      ADMIN_SERVICE_URL: http://admin-service:5006
+    ports:
+      - "8088:8088"
+    depends_on:
+      - auth-service
+      - vehicle-service
+      - ota-service
+      - graphql-service
+      - v2x-service
+      - admin-service
+
+  frontend:
+    build: ./frontend
+    environment:
+      GATEWAY_URL: http://gateway:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - gateway
+
+  auth-service:
+    build: ./services/auth-service
+    environment:
+      JWT_SECRET_KEY: carconnect2024
+    depends_on:
+      - postgres
+
+  vehicle-service:
+    build: ./services/vehicle-service
+    depends_on:
+      - postgres
+
+  ota-service:
+    build: ./services/ota-service
+    depends_on:
+      - postgres
+
+  graphql-service:
+    build: ./services/graphql-service
+    environment:
+      JWT_SECRET_KEY: carconnect2024
+    depends_on:
+      - postgres
+
+  v2x-service:
+    build: ./services/v2x-service
+    environment:
+      JWT_SECRET_KEY: carconnect2024
+    depends_on:
+      - postgres
+
+  admin-service:
+    build: ./services/admin-service
+    environment:
+      JWT_SECRET_KEY: carconnect2024
+    depends_on:
+      - postgres
